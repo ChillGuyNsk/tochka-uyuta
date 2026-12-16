@@ -1,0 +1,767 @@
+@font-face {
+font-family: 'TT Ttavels Next Trial';
+src: url('https://fonts-online.ru/fonts/tt-travels-next-trial-700');
+src: url('https://fonts-online.ru/fonts/tt-travels-next-trial-600');
+src: url('https://fonts-online.ru/fonts/tt-travels-next-trial-400');
+src: url('https://fonts-online.ru/fonts/tt-travels-next-trial-800');
+src: url('https://fonts-online.ru/fonts/tt-travels-next-trial-300');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+html, body {
+overflow-x: hidden !important;
+margin: 0;
+padding: 0;
+background-color: #F2E8C9;
+}
+.scroll-container:-webkit-scrollbar {
+display: none;
+}
+.scroll-container {
+scrollbar-width: none; /* скрываем скроллбар в Firefox */
+-ms-overflow-style: none;  /* Для старого Edge (EdgeHTML) */
+}
+.header{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;
+padding: 10px 0;
+}
+.images,
+.doyouwant,
+.section_two,
+.come_to_our_team,
+.blocks,
+.feedback,
+.truthful_reviews {
+position: relative;
+}
+
+/* Это предотвратит растягивание документа */
+body > .content-wrapper {
+overflow: hidden;
+}
+.content-wrapper {
+padding-top: 150px;
+position: relative;
+}
+#logo{
+display: block;
+margin-top: -120px;
+margin-left: -100px;
+}
+#withus{
+font-style: regular;
+font-family: TT Travels Next Trial;
+margin-left: 450px;
+margin-top: -135px;
+display: block;
+}
+#rewies{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 650px;
+margin-top: -38px;
+display: block;
+}
+#menu{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 850px;
+margin-top: -38px;
+display: block;
+}
+#weoncart{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1050px;
+margin-top: -38px;
+display: block;
+}
+#work{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1300px;
+margin-top: -38px;
+display: block;
+}
+#telegramm{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1580px;
+margin-top: -38px;
+display: block;
+}
+#point{
+font-style: DemiBold;
+font-family: TT Travels;
+margin-left: 50px;
+margin-top: 20px;
+}
+#information{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 50px;
+margin-top: 20px;
+}
+#point2{
+font-style: Bold;
+font-family: TT Travels;
+margin-left: 50px;
+margin-top: 20px;
+}
+#button{
+border-radius: 19px;
+width: 276px;
+height: 136px;
+background-color: #D2691E;
+margin-left: 50px;
+outline: none;
+border: none;
+color: white;
+font-style: ExtraBold;
+font-family: TT Travels;
+z-index: 2;
+position: absolute;
+}
+.images-container-fake{
+margin-top: 130px;
+}
+#glass{
+display: block;
+margin-top: -640px;
+margin-left: 1150px;
+z-index: -1;
+}
+#textOnGlass{
+display: block;
+margin-top: -500px;
+margin-left: 1150px;
+}
+#strawberry{
+display: block;
+margin-top: -70px;
+margin-left: 1350px;
+}
+#cupcake{
+display: block;
+margin-top: -320px;
+margin-left: 1000px;
+}
+.doyouwant{
+display: block;
+border-radius: 20px;
+height: 150px;
+width: 205px;
+background-color: rgba(0, 0, 0, 0);
+z-index: 2;
+border: 2px solid #333;
+margin-top:-700px;
+margin-left: 1050px;
+position: relative;
+}
+#want{
+font-style: DemiBold;
+font-family: TT Travels;
+color: #D2691E;
+}
+#button_buy{
+border-radius: 19px;
+width: 155px;
+height: 48px;
+background-color: #D2691E;
+margin-top: 20px;
+margin-left: 20px;
+outline: none;
+border: none;
+color: white
+}
+/* Основной контейнер слайдера */
+.slider {
+width: 100%;
+margin: 0 auto;
+overflow: hidden;
+position: relative;
+top: 250px;
+left: 950px;
+}
+
+.slides {
+display: flex;
+transition: transform 0.1s ease-in-out;
+}
+
+.slide {
+width: 100%;
+flex-shrink: 0;
+}
+
+/* Кнопки */
+.prev,
+.next {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+color: white;
+border: none;
+outline: none;
+background-color: #D2691E;
+border-radius: 25px;
+width: 51px;
+height: 51px;
+font-size: 18px;
+}
+
+.prev {
+left: 750px;
+top: 480px;
+}
+
+.next {
+right: 780px;
+top: 480px;
+}
+#information1{
+font-style: Regular;
+font-family: TT Travels;
+}
+.section_two{
+margin-top: 750px;
+margin-left: 250px;
+display: flex;
+flex-direction: column;
+align-content: center;
+gap: 20px;
+}
+#our_history{
+font-family: TT Travels;
+font-style: DemiBold;
+color: #D2691E;
+margin-left: -195px;
+}
+#begin{
+font-family: TT Travels;
+font-style: DemiBold;
+}
+#brazil{
+display: flex;
+margin-top: -380px;
+z-index: 2;
+}
+#do_you_wanna_become{
+font-style: Demibold;
+font-family: TT Travels;
+margin-left: 75px;
+}
+#do_you_wanna_become2{
+font-style: Demibold;
+font-family: TT Travels;
+}
+.come_to_our_team{
+margin-top: 200px;
+}
+.go_with_us{
+margin-right: 125px;
+display: block;
+margin-top: -240px;
+}
+#button_want{
+border-radius: 19px;
+width: 344px;
+height: 65px;
+background-color: #D2691E;
+margin-left: 1420px;
+outline: none;
+border: none;
+color: white
+}
+#pleasant{
+font-style: DemiBold;
+font-family: TT Travels;
+}
+.our_collective_is_pleasant{
+margin-top: 100px;
+}
+#text_in_block1{
+font-style: DemiBold;
+font-family: TT Travels;
+margin-left: 90px;
+margin-top: 150px;
+}
+.block1{
+background-color: #D2691E;
+height: 280px;
+width: 415px;
+border-radius: 19px;
+color: white;
+margin-left: 50px;
+}
+.block2{
+background-color: #D2691E;
+height: 280px;
+width: 415px;
+border-radius: 19px;
+color: white;
+margin-left: 750px;
+margin-top: -308px;
+display: block;
+}.block3{
+background-color: #D2691E;
+height: 280px;
+width: 415px;
+border-radius: 19px;
+color: white;
+margin-left: 50px;
+display: block;
+margin-left: 1350px;
+margin-top: -305px;
+}
+#button_interesting{
+border-radius: 19px;
+width: 344px;
+height: 65px;
+background-color: white;
+margin-left: 40px;
+outline: none;
+border: none;
+color: #D2691E;
+font-style: DemiBold;
+font-family: TT Travels;
+z-index: 2;
+}
+#text_in_block2{
+margin-right: 80px;
+display:block;
+}
+#text_in_block3{
+margin-right: 90px;
+}
+#checked_time{
+font-style: DemiBold;
+font-family: TT Travels;
+margin-top: 250px;
+}
+.feedback{
+display: block;
+border-radius: 20px;
+height: 146px;
+width: 367px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 50px;
+margin-top: 50px;
+}
+#text_in_feedback1{
+font-style: Light;
+font-family: TT Travels;
+}
+#name_in_feedback1{
+}
+.feedback2{
+display: block;
+border-radius: 20px;
+height: 136px;
+width: 367px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 50px;
+margin-top: 120px;
+}
+#text_in_feedback2{
+font-style: Light;
+font-family: TT Travels;
+}
+.feedback3{
+display: block;
+border-radius: 20px;
+height: 126px;
+width: 367px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 50px;
+margin-top: 120px;
+}
+.feedback4{
+display: block;
+border-radius: 20px;
+height: 150px;
+width: 372px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 1420px;
+margin-top: -154px;
+display: block;
+}
+.feedback5{
+display: block;
+border-radius: 20px;
+height: 150px;
+width: 372px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 1420px;
+margin-top: -154px;
+display: block;
+}
+.feedback6{
+display: block;
+border-radius: 20px;
+height: 150px;
+width: 372px;
+background-color: rgba(0, 0, 0, 0);
+border: 2px solid #333;
+position: relative;
+z-index: 2;
+color: black;
+margin-left: 1420px;
+margin-top: -154px;
+display: block;
+}
+#truthful_reviews_text{
+font-style: DemiBold;
+font-family: TT Travels;
+}
+.truthful_reviews{
+display: block;
+margin-top: -450px;
+}
+#come_to_feedback{
+border-radius: 19px;
+width: 344px;
+height: 65px;
+background-color: #D2691E;
+margin-left: 780px;
+outline: none;
+border: none;
+color: white;
+font-style: DemiBold;
+font-family: TT Travels;
+}
+.connection {
+background-color: #45322E;
+width: 100%;
+max-width: 1739px;
+height: auto;
+min-height: 740px;
+border-radius: 20px;
+margin: 50px auto; /* Центрируем */
+margin-left: 25px;
+padding: 40px;
+position: relative; /* ← КЛЮЧЕВОЕ ИЗМЕНЕНИЕ */
+box-sizing: border-box;
+}
+
+#connection {
+color: #D2691E;
+position: static; /* Убираем absolute */
+margin: 0 0 0 45px;
+}
+
+/* Форма теперь в нормальном потоке */
+#connection input{
+display: block;
+width: 100%;
+max-width: 400px;
+margin: 125px 50px;
+padding: 42px;
+font-size: 20px;
+color: #F2E8C9;
+background: rgba(255,255,255,0.1);
+border: 2px solid #D2691E;
+border-radius: 10px;
+font-family: TT Travels;
+font-weight: bold;
+}
+
+#connection textarea {
+height: 120px;
+resize: vertical;
+}
+
+#status {
+color: white;
+font-size: 16px;
+margin: 15px 0;
+padding: 10px;
+min-height: 20px;
+}
+
+#status.success { color: #90EE90; }
+#status.error { color: #FF6B6B; }
+
+#connection_button {
+border-radius: 19px;
+width: 200px;
+height: 65px;
+background-color: #D2691E;
+border: none;
+color: white;
+font-size: 18px;
+font-family: TT Travels;
+font-weight: bold;
+cursor: pointer;
+position: static; /* Убираем absolute */
+margin: 0 0 0 10px;
+}
+
+#connection_button:hover {
+background-color: #E69138;
+}
+
+/* Социальные кнопки */
+#our_social_media {
+color: #D2691E;
+font-family: TT Travels;
+font-weight: bold;
+margin: 40px 0 20px 0;
+position: static;
+}
+
+#telegram_button, #VK_button {
+border-radius: 19px;
+width: 160px;
+height: 50px;
+background-color: #D2691E;
+border: none;
+color: white;
+font-size: 16px;
+font-family: TT Travels;
+font-weight: bold;
+cursor: pointer;
+margin: 10px 10px 10px 0;
+position: static;
+display: inline-block;
+}
+#logo2{
+display: block;
+position: absolute;
+margin-top: -500px;
+margin-left: 1250px;
+font-style: DemiBold;
+font-family: TT Travels;
+color: white;
+}
+a {
+font-style: regular;
+font-family: TT Travels;
+color: black;
+}
+.input{
+margin-left: 770px;
+}
+.input2{
+margin-left: -40px;
+}
+.input3{
+margin-left: 20px;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 0;}
+
+.btn__hamb { position: relative; display: block; width: 100%; height: 4px; background: #D2691E; cursor: pointer; }
+.btn__hamb div { width: 100%; height: 100%; }
+.btn__hamb:before, .btn__hamb:after {
+content: ""; width: 100%; height: 100%; position: absolute; left: 0; background: #D2691E; }
+.btn__hamb:before { top: -8px; }
+.btn__hamb:after { top: 8px; }
+
+/* 🔥 МЕНЮ */
+.mobile-menu {
+position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+background: rgba(242, 232, 201, 0.98); /* Твой цвет */
+z-index: 1000;
+
+/* СКРЫТО по умолчанию */
+transform: translateX(-100%);
+transition: transform 0.3s ease;
+
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+gap: 20px; padding: 20px;
+}
+
+.mobile-menu.active {
+transform: translateX(0); /* ✅ ПОЯВЛЯЕТСЯ */
+}
+
+.menu-item {
+display: block; padding: 15px 30px;
+font-size: 20px; font-weight: bold; color: #333;
+text-decoration: none; background: #F2E8C9;
+border-radius: 25px; border: 2px solid #D2691E;
+transition: all 0.3s;
+}
+
+.menu-item:hover {
+background: #D2691E; color: white; transform: scale(1.05);
+}
+
+/* АНИМАЦИЯ БУРГЕРА */
+.hamburger.active .btn__hamb {
+background: transparent;
+}
+.hamburger.active .btn__hamb:before {
+top: 0; transform: rotate(45deg);
+}
+.hamburger.active .btn__hamb:after {
+top: 0; transform: rotate(-45deg);
+}
+.hamburger.active .btn__hamb div {
+opacity: 0;
+}
+/* МОБИЛЬНАЯ АДАПТАЦИЯ */
+@media (max-width: 768px) {
+.information {
+display: grid;
+margin-left: 0;
+margin: 0 auto;
+max-width: 100%;
+justify-content: center;
+}
+.section-two{
+display: grid;
+margin-left: 0;
+margin: 0 auto;
+max-width: 100%;
+justify-content: center;
+align-content: center;
+}
+.conteiner { /* ваш основной контейнер */
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+padding: 1rem;
+}
+
+.come_to_our_team {
+text-align: center;
+width: 100%;
+max-width: 700px;
+}
+
+.go_with_us {
+display: block;
+width: 100%;
+max-width: 330px;
+margin: 0 auto 1rem;
+text-align: center;
+}
+
+#button_want {
+margin-left: 0 !important;
+margin: 1rem auto;
+display: block;
+}
+
+
+.slider {
+width: 100vw;
+}
+.blocks {
+align-items: center;
+}
+.block1, .block2, .block3 {
+margin: 1rem auto;
+width: 90%;
+}
+#truthful_reviews_text{
+opacity: 0;
+}
+#come_to_feedback{
+opacity: 0;
+}
+.connection * {
+margin-left: 0 !important;
+margin-right: 0 !important;
+}
+
+.connection {
+width: 100vw !important; /* ← вся ширина экрана */
+max-width: none !important; /* ← убираем ограничение */
+margin-left: calc(50% - 50vw) !important; /* ← центрируем */
+padding: 2rem 1rem !important;
+box-sizing: border-box !important;
+}
+
+#connection input,
+#connection textarea,
+#connection_button {
+display: block !important;
+width: 380px !important; /* ← ФИКСИРОВАННАЯ ширина */
+margin-left: auto !important; /* ← ЛЕВЫЙ авто */
+margin-right: auto !important;/* ← ПРАВЫЙ авто */
+margin-bottom: 15px !important;
+}
+
+/* 1. СПРАВАЕМ кнопки слайдера */
+.prev, .next {
+display: none !important;
+}
+
+/* 2. СПРАВАЕМ slides — показываем все слайды */
+.slides {
+display: block !important;  /* block вместо flex */
+width: 100% !important;
+}
+
+.slide {
+width: 100% !important;    /* каждый слайд на всю ширину */
+margin-bottom: 2rem !important;
+border: none !important;
+}
+
+/* 3. Убираем анимацию */
+.slides {
+transform: none !important;
+transition: none !important;
+}
+
+/* 4. Остальное оставляем */
+.section_two {
+overflow: visible !important;
+padding: 1rem;
+margin-left: 0%;
+}
+#our_history{
+margin-left: 35%;
+}
+#brazil{
+opacity: 0;
+}
+.container_feedbacks{
+align-items: center;
+}
+.feedback, .feedback2, .feedback3, .feedback4, .feedback5, .feedback6 {
+margin: 1rem auto;
+width: 90%;
+}
+#withus, #rewies, #menu, #weoncart, #work, #telegramm{
+display: none;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 1;}

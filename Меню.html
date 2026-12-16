@@ -1,0 +1,490 @@
+<!DOCTYPE HTML>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="Меню.css">
+<title> Меню │ ТочкаУюта</title>
+</head>
+<body>
+<br>
+<div class="header">
+<img src="logoza.ru (1).png" height=282 id="logo">
+<a href ="Главная.html"><font id="withus" size="4"> О нас </font> <br>
+<a href="Отзывы.html"> <font id="rewies" size="4"> Отзывы </font></a><br>
+<font id="menu" size="4"> Меню </font><br>
+<a href="Untitled-1.html"> <font id="weoncart" size="4"> Мы на карте </font></a><br>
+<a href="Work.html"><font id="work" size="4"> Работа у нас </font></a><br>
+<font id="telegramm" size="4"> Телеграмм</font><br>
+<!-- 🥩 БУРГЕР МЕНЮ -->
+<button class="hamburger" id="mobile-menu-btn">
+<div class="btn__hamb">
+<div></div>
+</div>
+</button>
+
+<!-- 📋 МЕНЮ ЭЛЕМЕНТЫ (скрыто по умолчанию) -->
+<nav class="mobile-menu" id="mobile-menu">
+<a href="Главная.html" class="menu-item">🏠 Главная</a>
+<a href="Отзывы.html" class="menu-item">⭐ Отзывы</a>
+<a href="Меню.html" class="menu-item">☕ Меню</a>
+<a href="Work.html" class="menu-item">💼 Работа</a>
+<a href="Untitled-1.html" class="menu-item">💼 Мы на карте</a>
+<a href="#" class="menu-item">📱 Телеграм</a>
+</nav>
+</div>
+</div>
+<br><br>
+<!-- ВКЛАДКИ КАТЕГОРИЙ -->
+<div class="tabs" style="text-align: center; margin: 30px 0;">
+<button class="tab-btn active" onclick="showCategory('coffee')">☕ Кофе</button>
+<button class="tab-btn" onclick="showCategory('desserts')">🍰 Десерты</button>
+<button class="tab-btn" onclick="showCategory('soups')">🥣 Супы</button>
+<button class="tab-btn" onclick="showCategory('cuisson')">🥐 Выпечка</button>
+</div>
+
+<p align="center">
+<font size=8 id="our_coffee"> Наше меню </font>
+<!-- МЕСТО ДЛЯ КАРТОЧЕК МЕНЮ -->
+<div class="menu-grid" id="menuGrid"></div>
+</p>
+
+<!-- КОРЗИНА -->
+<div class="cart-section">
+<div class="cart-header">
+<h2 class="cart-title">
+🛒 Корзина
+<span class="cart-badge" id="cartCount">0</span>
+</h2>
+<div class="cart-total" id="cartTotal">0 ₽</div>
+</div>
+
+<div class="cart-items" id="cartItems">
+<div class="cart-empty">
+<font id="want" size="5"> Что бы вы хотели попробовать? </font>
+</div>
+</div>
+
+<button class="order-btn" id="orderBtn" onclick="openModal()" style="display: none;">
+<strong>Оформить заказ</strong>
+</button>
+</div>
+
+<div id="modalOverlay" class="modal-overlay">
+<div class="modal-window">
+<div class="modal-header">
+<h3>📋 Оформление заказа</h3>
+<span class="close-btn" id="closeModal">⨯</span>
+</div>
+<div class="modal-content">
+<!-- ✅ АДРЕС -->
+<label>📍 Адрес доставки:</label><br>
+<input type="text" id="street" required maxlength="100"
+placeholder="Ул. Земнухова 8 д.1 кв.4"><br><br>
+
+<!-- ✅ ИМЯ -->
+<label>👤 Имя:</label><br>
+<input type="text" id="name" required maxlength="50"
+placeholder="Дмитрий"><br><br>
+
+<!-- ✅ ТЕЛЕФОН -->
+<label>📱 Телефон:</label><br>
+<input type="tel" id="phone" required maxlength="20"
+placeholder="+7 (999) 123-45-67"><br><br>
+
+<!-- ✅ ОДИН СТАТУС -->
+<div id="status" style="margin-top: 15px; font-weight: bold;"></div>
+</div>
+<div class="modal-footer">
+<button class="btn-secondary" id="cancelModal">Отмена</button>
+<button class="btn-primary" onclick="sendMessage()">Подтвердить</button>
+</div>
+</div>
+</div>
+
+<script>
+// Получаем необходимые элементы
+const openModalButton = document.getElementById('orderBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const closeModalButton = document.getElementById('closeModal');
+const cancelModalButton = document.getElementById('cancelModal');
+
+// Функция открытия модального окна
+function openModal() {
+modalOverlay.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+// Функция закрытия модального окна
+function closeModal() {
+modalOverlay.classList.remove('active');
+document.body.style.overflow = '';
+}
+
+// Обработчики событий
+openModalButton.addEventListener('click', openModal);
+closeModalButton.addEventListener('click', closeModal);
+cancelModalButton.addEventListener('click', closeModal);
+
+// Закрытие по клику на оверлей
+modalOverlay.addEventListener('click', function(event) {
+if (event.target === modalOverlay) {
+closeModal();
+}
+});
+
+// Закрытие по Escape
+document.addEventListener('keydown', function(event) {
+if (event.key === 'Escape' && modalOverlay.classList.contains('active')) {
+closeModal();
+}
+});
+
+// === ВСЕ КАТЕГОРИИ МЕНЮ ===
+const menuItems_coffee = [
+{id: 1, name: "☕ Раф классический", price: 250, desc: "Мягкий вкус с нотками ванили и сливок", img: "раф1.png"},
+{id: 2, name: "☕ Раф клубничный", price: 320, desc: "Нежная клубничная пенка", img: "раф2.png"},
+{id: 3, name: "☕ Эспрессо doppio", price: 180, desc: "Двойная порция крепкого эспрессо", img: "эспрессо.png"},
+{id: 4, name: "☕ Капучино с корицей", price: 270, desc: "Классика с ароматной посыпкой", img: "капучино.png"},
+{id: 5, name: "☕ Латте медовый с льдом", price: 290, desc: "Натуральный мед и взбитое молоко", img: "латте.png"},
+{id: 6, name: "☕ Флэт уайт", price: 260, desc: "Минималистичное соотношение кофе/молоко", img: "флэт.png"},
+{id: 7, name: "☕ Американо с сиропом", price: 220, desc: "Кофе с выбором сиропа", img: "американо.png"},
+{id: 8, name: "☕ Кофе по-ирландски", price: 350, desc: "С виски и взбитыми сливками", img: "i.png"},
+{id: 9, name: "☕ Матча-латте", price: 310, desc: "Японский зеленый чай с молоком", img: "матча-латте.png"},
+{id: 10, name: "☕ Колд Брю", price: 280, desc: "Холодная заварка 24 часа", img: "Колд.png"}
+];
+
+const menuItems_desserts = [
+{id: 11, name: "🍰 Тирамису классика", price: 280, desc: "Маскарпоне, савоярди, амаретто", img: "Тирамису.png"},
+{id: 12, name: "🍰 Чизкейк NY", price: 220, desc: "Тесто на песке, сырный крем", img: "Чизкейк.png"},
+{id: 13, name: "🍰 Панна котта", price: 260, desc: "Итальянский крем с ягодным соусом", img: "Панна.png"},
+{id: 14, name: "🍰 Крем-брюле", price: 300, desc: "Карамельная корочка, ванильный крем", img: "Брюле.png"},
+{id: 15, name: "🍰 Профитроли", price: 240, desc: "Заварное тесто с кремом", img: "Профитроли.png"},
+{id: 16, name: "🍰 Эклер с шоколадом", price: 270, desc: "Шоколадный ганаш сверху", img: "Эклер.png"},
+{id: 17, name: "🍰 Медовик 5 слоев", price: 290, desc: "С сметанным кремом", img: "Медовик.png"},
+{id: 18, name: "🍰 Брауни с орехами", price: 250, desc: "Густой шоколадный", img: "Брауни2.png"},
+{id: 19, name: "🍰 Ягодный гратен", price: 280, desc: "Сезонные ягоды под меренгой", img: "Гратен.png"},
+{id: 20, name: "🍰 Суфле шоколадное", price: 340, desc: "Текучее сердце внутри", img: "Суфле.png"}
+];
+
+const menuItems_soups = [
+{id: 21, name: "🥣 Том ям классика", price: 380, desc: "Острый тайский с креветками", img: "Том ям.png"},
+{id: 22, name: "🥣 Гаспачо андалузский", price: 320, desc: "Холодный испанский томатный", img: "Гаспачо.png"},
+{id: 23, name: "🥣 Мисо с тофу", price: 290, desc: "Японский суп с водорослями", img: "Мисо2.png"},
+{id: 24, name: "🥣 Крем-суп тыква", price: 310, desc: "С кокосовым молоком и имбирем", img: "Тыква.png"},
+{id: 25, name: "🥣 Борщ свекольный", price: 340, desc: "Украинский с пампушками", img: "Борщ.png"},
+{id: 26, name: "🥣 Рамен тоникоцу", price: 420, desc: "Свиная костная основа", img: "Рамен.png"},
+{id: 27, name: "🥣 Суп хаш украинский", price: 360, desc: "Ноготки говяжьи, чеснок", img: "Хаш.png"},
+{id: 28, name: "🥣 Консоме королевский", price: 390, desc: "Бульон с фрикадельками", img: "Консеме.png"},
+{id: 29, name: "🥣 Суп-лапша вок", price: 330, desc: "Азиатский с креветками", img: "Вок2.png"},
+{id: 30, name: "🥣 Харчо грузинский", price: 370, desc: "Густой с говядиной и рисом", img: "Харчо2.png"}
+];
+
+const menuItems_cuisson = [
+{id: 31, name: "🥐 Круассан шоколад", price: 220, desc: "Растопленный бельгийский шоколад", img: "Круассан.png"},
+{id: 32, name: "🥐 Круассан миндаль", price: 240, desc: "С миндальной пастой внутри", img: "Миндаль1.png"},
+{id: 33, name: "🥐 Бриошь французская", price: 200, desc: "Сливочное сдобное тесто", img: "iii (2).png"},
+{id: 34, name: "🥐 Маффин черника", price: 210, desc: "Сочные ягоды внутри", img: "Маффин (2).png"},
+{id: 35, name: "🥐 Сырники запеченные", price: 230, desc: "Творожные с вишневым соусом", img: "Сырники (2).png"},
+{id: 36, name: "🥐 Кекс лимонный", price: 190, desc: "Цедра + глазурь", img: "Кекс (2).png"},
+{id: 37, name: "🥐 Самса", price: 150, desc: "Вариации с говядиной/курицей", img: "Самса3.png"},
+{id: 38, name: "🥐 Донат с карамелью", price: 200, desc: "Жареный пончик", img: "донат.png"},
+{id: 39, name: "🥐 Багет мини", price: 150, desc: "Хрустящая французская булка", img: "багет2.png"},
+{id: 40, name: "🥐 Сконы с клойстером", price: 220, desc: "С джемом и сливками", img: "сконы (2).png"}
+];
+
+// === 2. СОБИРАЕМ ВСЕ БЛЮДА В ОДИН БОЛЬШОЙ СЛОВАРЬ ===
+const allMenuItems = {
+coffee: menuItems_coffee,
+desserts: menuItems_desserts,
+soups: menuItems_soups,
+cuisson: menuItems_cuisson
+};
+// Теперь все блюда в одном месте!
+// allMenuItems.coffee[0] = первый кофе
+// allMenuItems.desserts[0] = первый десерт
+
+// === 3. ПЕРЕМЕННЫЕ (как коробки для хранения) ===
+let cart = [];
+let currentCategory = 'coffee';  // КАКАЯ ВКЛАДКА ОТКРЫТА (по умолчанию КОФЕ)
+
+// ============================================
+// 4. ЗАПУСК САЙТА (когда страница загрузится)
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+// Ждем пока картинки загрузятся
+renderMenu();  // Показываем кофе (первую вкладку)
+});
+
+
+// ============================================
+// 5. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ☕🍰🥣🥐
+// ============================================
+function showCategory(category) {
+// category = 'coffee' или 'desserts' и т.д.
+currentCategory = category;  // Запоминаем какая вкладка выбрана
+renderMenu();               // Перерисовываем меню этой категории
+
+// Делаем активной кнопку (подсвечиваем оранжевым)
+document.querySelectorAll('.tab-btn').forEach(btn => {
+btn.classList.remove('active');  // Убираем выделение со всех кнопок
+});
+event.target.classList.add('active');  // Выделяем нажатую
+}
+
+
+// ============================================
+// 6. ПОКАЗАТЬ МЕНЮ (создает карточки блюд)
+// ============================================
+function renderMenu() {
+const menuGrid = document.getElementById('menuGrid');  // Место для карточек
+
+// Берем блюда ТЕКУЩЕЙ категории
+const items = allMenuItems[currentCategory];
+// если currentCategory = 'coffee' → items = menuItems_coffee
+
+// Создаем HTML для ВСЕХ блюд этой категории
+menuGrid.innerHTML = items.map(item => `
+<div class="dish-card">
+<img src="${item.img}" alt="${item.name}" class="dish-image">
+<div class="dish-name">${item.name}</div>
+<div class="dish-desc">${item.desc}</div>
+<div class="dish-price">${item.price} ₽</div>
+<button class="add-to-cart" onclick="addToCart(${item.id})">
+В корзину
+</button>
+</div>
+`).join('');  // map = превращает массив в HTML строки
+}
+
+
+// ============================================
+// 7. ДОБАВИТЬ В КОРЗИНУ (главная функция!)
+// ============================================
+function addToCart(itemId) {
+// itemId = номер блюда (1, 11, 21, 31...)
+
+// Ищем блюдо ПО ВСЕМ КАТЕГОРИЯМ (цикл for...in)
+let item = null;
+for (let category in allMenuItems) {  // category = 'coffee', 'desserts'...
+item = allMenuItems[category].find(i => i.id === itemId);
+// find = найди первый объект где id совпадает
+if (item) break;  // Нашли! Выходим из цикла
+}
+
+if (!item) return;  // Блюдо не найдено
+
+// Проверяем: уже есть ли в корзине?
+const existingItem = cart.find(cartItem => cartItem.id === itemId);
+
+if (existingItem) {
+// ДА: увеличиваем количество
+existingItem.quantity += 1;
+} else {
+// НЕТ: добавляем новое с quantity = 1
+cart.push({...item, quantity: 1});
+// {...item} = копия блюда + quantity: 1
+}
+
+updateCart();        // Обновляем корзину на экране
+showNotification(`${item.name} в корзине!`);  // Показываем всплывашку
+}
+
+
+// ============================================
+// 8. ОБНОВИТЬ КОРЗИНУ (перерисовывает корзину)
+// ============================================
+function updateCart() {
+// Берем кусочки страницы
+const cartItemsEl = document.getElementById('cartItems');   // Список товаров
+const cartCount = document.getElementById('cartCount');     // Число товаров
+const cartTotal = document.getElementById('cartTotal');     // Общая сумма
+const orderBtn = document.getElementById('orderBtn');       // Кнопка "Заказать"
+
+// Считаем итоги
+const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+// reduce = идет по массиву cart, складывает все quantity
+const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+// то же самое, но price × quantity
+
+// Показываем цифры
+cartCount.textContent = totalItems;     // "3" товара
+cartTotal.textContent = `${totalPrice} ₽`;  // "850 ₽"
+
+if (totalItems > 0) {  // Есть товары?
+// Создаем HTML для каждого товара в корзине
+cartItemsEl.innerHTML = cart.map(item => `
+<div class="cart-item">
+<img src="${item.img}">
+<div class="cart-item-info">
+<div class="cart-item-name">${item.name}</div>
+<div class="cart-item-price">${item.price} ₽</div>
+<div class="quantity-controls">
+<button onclick="changeQuantity(${item.id}, -1)" id="qty-btn">-</button>
+<span>${item.quantity}</span>  ← количество
+<button onclick="changeQuantity(${item.id}, 1)" id="qty-btn">+</button>
+</div>
+</div>
+<button onclick="removeFromCart(${item.id})" id="remove-item">Удалить</button>
+</div>
+`).join('');
+orderBtn.style.display = 'block';  // Показываем кнопку "Заказать"
+} else {
+// Корзина пустая
+cartItemsEl.innerHTML = '<div class="cart-empty">Что бы вы хотели попробовать?</div>';
+orderBtn.style.display = 'none';   // Скрываем кнопку
+}
+}
+
+
+// ============================================
+// 9. +/- КНОПКИ
+// ============================================
+function changeQuantity(itemId, change) {
+// change = +1 или -1
+const item = cart.find(i => i.id === itemId);  // Находим в корзине
+if (item) {
+item.quantity += change;  // Увеличиваем/уменьшаем
+
+if (item.quantity <= 0) {
+removeFromCart(itemId);  // Удаляем если 0
+} else {
+updateCart();  // Обновляем экран
+}
+}
+}
+
+
+// ============================================
+// 10. УДАЛИТЬ ИЗ КОРЗИНЫ (кнопка "X")
+// ============================================
+function removeFromCart(itemId) {
+cart = cart.filter(item => item.id !== itemId);
+// filter = создает новый массив БЕЗ этого itemId
+updateCart();
+}
+
+
+// ============================================
+// 11. ОТПРАВИТЬ ЗАКАЗ В TELEGRAM
+// ============================================
+
+
+
+
+
+// ============================================
+// 12. ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (когда добавили товар)
+// ============================================
+function showNotification(text) {
+// СОЗДАЕМ НОВЫЙ ДИВ ДЛЯ УВЕДОМЛЕНИЯ
+const notification = document.createElement('div');
+
+// СТИЛИ ДЛЯ УВЕДОМЛЕНИЯ
+notification.style.cssText = `
+position: fixed; top: 20px; right: 20px;
+background: linear-gradient(45deg, #FF6B35, #F7931E);
+color: white; padding: 20px 30px; border-radius: 25px; font-weight: bold;
+box-shadow: 0 10px 30px rgba(255,107,53,0.4); z-index: 1000;
+animation: slideIn 0.4s ease;
+`;
+
+notification.textContent = text; // ТЕКСТ УВЕДОМЛЕНИЯ
+document.body.appendChild(notification); // ДОБАВЛЯЕМ НА СТРАНИЦУ
+
+// УДАЛЯЕМ ЧЕРЕЗ 3.5 СЕКУНДЫ
+setTimeout(() => notification.remove(), 3500);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+const btn = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+
+btn.addEventListener('click', function() {
+// 🔄 ТOGGLE меню
+menu.classList.toggle('active');
+btn.classList.toggle('active');
+});
+
+// ❌ Закрыть меню при клике на элемент
+document.querySelectorAll('.menu-item').forEach(item => {
+item.addEventListener('click', () => {
+menu.classList.remove('active');
+btn.classList.remove('active');
+});
+});
+
+// ❌ Закрыть по клику вне меню
+document.addEventListener('click', function(e) {
+if (!menu.contains(e.target) && !btn.contains(e.target)) {
+menu.classList.remove('active');
+btn.classList.remove('active');
+}
+});
+});
+
+
+window.sendMessage = function() {
+const name = document.getElementById('name').value.trim();
+const phone = document.getElementById('phone').value.trim();
+const street = document.getElementById('street').value.trim();
+const statusEl = document.getElementById('status');
+
+// Проверка на пустую корзину
+if (!name || !phone || !street || cart.length === 0) {
+statusEl.textContent = '⚠️ Заполните все поля и проверьте корзину!';
+statusEl.style.color = '#ff6b6b';
+return;
+}
+
+// Считаем итог еще раз для надежности
+const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+statusEl.textContent = '📤 Отправка заказа...';
+statusEl.style.color = '#D2691E';
+
+// Отправляем запрос на сервер
+fetch('/send-order', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+name: name,
+phone: phone,
+street: street,
+cartItems: cart, // Отправляем весь массив товаров
+total: total     // Отправляем общую сумму
+})
+})
+.then(response => {
+if (!response.ok) throw new Error('Ошибка сети');
+return response.json();
+})
+.then(data => {
+if (data.ok) {
+statusEl.textContent = `✅ Заказ на ${data.total}₽ успешно отправлен!`;
+statusEl.style.color = '#4caf50';
+
+// Очищаем корзину и форму через 2 секунды
+setTimeout(() => {
+cart = [];
+updateCart();
+closeModal();
+// Очистка полей ввода
+document.getElementById('name').value = '';
+document.getElementById('phone').value = '';
+document.getElementById('street').value = '';
+statusEl.textContent = '';
+}, 2000);
+} else {
+statusEl.textContent = `❌ Ошибка: ${data.description}`;
+statusEl.style.color = '#ff6b6b';
+}
+})
+.catch(error => {
+console.error('Error:', error);
+statusEl.textContent = '❌ Ошибка соединения с сервером';
+statusEl.style.color = '#ff6b6b';
+});
+};
+</script>
+</body>
+</html>

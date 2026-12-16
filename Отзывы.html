@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Кодировка UTF-8 для русских букв, viewport для мобильных -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отзывы | Точка Уюта</title>
+
+<!-- Встроенный CSS для стилизации (не нужно подключать файлы) -->
+<style>
+/* Сброс отступов у всех элементов */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+body {
+font-family: Arial, sans-serif;
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+background: #F2E8C9;
+min-height: 100vh; /* Минимум на всю высоту экрана */
+}
+
+/* Белый контейнер с закругленными углами и тенью */
+.container {
+background: white;
+border-radius: 15px;
+padding: 30px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Заголовок по центру */
+h1 { text-align: center; color: #333; margin-bottom: 30px; }
+
+/* Группы полей формы */
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+
+/* Стили для input, textarea, select */
+input, textarea, select {
+width: 100%; /* Полная ширина */
+padding: 12px;
+border: 2px solid #ddd;
+border-radius: 8px;
+font-size: 16px;
+transition: border-color 0.3s; /* Плавное изменение при фокусе */
+}
+input:focus, textarea:focus, select:focus {
+outline: none;
+border-color: #D2691E; /* рамка при фокусе */
+}
+textarea { resize: vertical; min-height: 100px; } /* Только вертикальное изменение размера */
+
+/* Кнопка отправки */
+button {
+width: 100%; padding: 15px;
+background: #D2691E; color: white;
+border: none; border-radius: 8px;
+font-size: 18px; cursor: pointer;
+transition: background 0.3s; /* Плавное изменение цвета */
+}
+button:hover { background: #E69138; } /* При наведении */
+button:disabled { background: #ccc; cursor: not-allowed; } /* Отключенная кнопка */
+
+/* Стиль карточки отзыва */
+.review {
+background: #f8f9fa;
+border-radius: 10px;
+padding: 20px;
+margin-bottom: 20px;
+border-left: 5px solid #D2691E; /* Левая цветная полоска */
+}
+
+/* Заголовок отзыва (имя + звезды) */
+.review-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+}
+
+/* Имя автора и звезды */
+.review-name { font-weight: bold; color: #333; }
+.review-stars { color: #f39c12; } /* Оранжевые звезды */
+.review-text { color: #555; line-height: 1.6; } /* Текст отзыва */
+
+/* Уведомления об ошибках и успехе */
+.error {
+background: #fee; color: #c33;
+padding: 15px; border-radius: 8px;
+margin-bottom: 20px;
+border-left: 5px solid #c33;
+}
+.success {
+background: #efe; color: #272;
+padding: 15px; border-radius: 8px;
+margin-bottom: 20px;
+border-left: 5px solid #272;
+}
+
+/* Спиннер загрузки */
+.loading { display: none; text-align: center; color: #666; }
+
+.header{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;
+padding: 10px 0;
+}
+#logo{
+display: block;
+margin-top: -120px;
+margin-left: -100px;
+}
+#withus{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 450px;
+margin-top: -135px;
+display: block;
+}
+#rewies{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 650px;
+margin-top: -38px;
+display: block;
+}
+#menu{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 850px;
+margin-top: -38px;
+display: block;
+}
+#weoncart{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1050px;
+margin-top: -38px;
+display: block;
+}
+#work{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1300px;
+margin-top: -38px;
+display: block;
+}
+#telegramm{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1580px;
+margin-top: -38px;
+display: block;
+}
+a {
+font-style: regular;
+font-family: TT Travels;
+color: black;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 0;}
+
+.btn__hamb { position: relative; display: block; width: 100%; height: 4px; background: #D2691E; cursor: pointer; }
+.btn__hamb div { width: 100%; height: 100%; }
+.btn__hamb:before, .btn__hamb:after {
+content: ""; width: 100%; height: 100%; position: absolute; left: 0; background: #D2691E; }
+.btn__hamb:before { top: -8px; }
+.btn__hamb:after { top: 8px; }
+
+/* 🔥 МЕНЮ */
+.mobile-menu {
+position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+background: rgba(242, 232, 201, 0.98); /* Твой цвет */
+z-index: 1000;
+
+/* СКРЫТО по умолчанию */
+transform: translateX(-100%);
+transition: transform 0.3s ease;
+
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+gap: 20px; padding: 20px;
+}
+
+.mobile-menu.active {
+transform: translateX(0); /* ✅ ПОЯВЛЯЕТСЯ */
+}
+
+.menu-item {
+display: block; padding: 15px 30px;
+font-size: 20px; font-weight: bold; color: #333;
+text-decoration: none; background: #F2E8C9;
+border-radius: 25px; border: 2px solid #D2691E;
+transition: all 0.3s;
+}
+
+.menu-item:hover {
+background: #D2691E; color: white; transform: scale(1.05);
+}
+
+/* АНИМАЦИЯ БУРГЕРА */
+.hamburger.active .btn__hamb {
+background: transparent;
+}
+.hamburger.active .btn__hamb:before {
+top: 0; transform: rotate(45deg);
+}
+.hamburger.active .btn__hamb:after {
+top: 0; transform: rotate(-45deg);
+}
+.hamburger.active .btn__hamb div {
+opacity: 0;
+}
+/* МОБИЛЬНАЯ АДАПТАЦИЯ */
+@media (max-width: 768px) {
+#withus, #rewies, #menu, #weoncart, #work, #telegramm{
+display: none;
+}
+
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+<div class="header">
+<img src="logoza.ru (1).png" height=282 weidth=538 id="logo">
+<a href ="Главная.html"><font id="withus" size="4"> О нас </font></a> <br>
+<font id="rewies" size="4"> Отзывы </font><br>
+<a href="Меню.html"><font id="menu" size="4"> Меню </font></a><br>
+<a href="Untitled-1.html"> <font id="weoncart" size="4"> Мы на карте </font></a><br>
+<a href="Work.html"><font id="work" size="4"> Работа у нас </font></a><br>
+<font id="telegramm" size="4"> Телеграмм</font><br>
+<!-- 🥩 БУРГЕР МЕНЮ -->
+<button class="hamburger" id="mobile-menu-btn">
+<div class="btn__hamb">
+<div></div>
+</div>
+</button>
+<!-- 📋 МЕНЮ ЭЛЕМЕНТЫ (скрыто по умолчанию) -->
+<nav class="mobile-menu" id="mobile-menu">
+<a href="Главная.html" class="menu-item">🏠 Главная</a>
+<a href="Отзывы.html" class="menu-item">⭐ Отзывы</a>
+<a href="Меню.html" class="menu-item">☕ Меню</a>
+<a href="Work.html" class="menu-item">💼 Работа</a>
+<a href="Untitled-1.html" class="menu-item">💼 Мы на карте</a>
+<a href="#" class="menu-item">📱 Телеграм</a>
+</nav>
+</div>
+<br><br><br>
+<!-- Основной контейнер -->
+<div class="container">
+<h1>☕ Отзывы о кофе</h1>
+
+<!-- ФORMA для добавления отзыва -->
+<form id="reviewForm">
+<!-- Поле имени -->
+<div class="form-group">
+<label>Ваше имя:</label>
+<input type="text" id="name" required maxlength="50">
+</div>
+
+<!-- Выпадающий список звезд -->
+<div class="form-group">
+<label>Оценка (1-5):</label>
+<select id="stars" required>
+<option value="">Выберите оценку</option>
+<option value="5">⭐⭐⭐⭐⭐ (5)</option>
+<option value="4">⭐⭐⭐⭐ (4)</option>
+<option value="3">⭐⭐⭐ (3)</option>
+<option value="2">⭐⭐ (2)</option>
+<option value="1">⭐ (1)</option>
+</select>
+</div>
+
+<!-- Текстовое поле отзыва -->
+<div class="form-group">
+<label>Отзыв:</label>
+<textarea id="text" required maxlength="500"
+placeholder="Расскажите о вашем впечатлении от кофе..."></textarea>
+</div>
+
+<!-- Кнопка отправки и спиннер -->
+<button type="submit" id="submitBtn">Отправить отзыв</button>
+<div class="loading" id="loading">⏳ Отправляем...</div>
+<div id="message"></div> <!-- Место для уведомлений -->
+</form>
+
+<!-- Список всех отзывов -->
+<div id="reviewsList">
+<!-- Отзывы будут добавлены JavaScript -->
+</div>
+
+</div>
+
+<!-- ★ ОСНОВНАЯ ЛОГИКА НА JAVASCRIPT ★ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const burger = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+const body = document.body;
+
+// Функция переключения меню
+function toggleMenu() {
+burger.classList.toggle('active'); // Превращает бургер в крестик
+menu.classList.toggle('active');   // Выезжает меню
+body.classList.toggle('no-scroll'); // Блокирует скролл фона
+}
+
+// Клик по бургеру
+burger.addEventListener('click', toggleMenu);
+
+// Закрытие при клике на ссылку меню
+document.querySelectorAll('.menu-item').forEach(link => {
+link.addEventListener('click', () => {
+if (menu.classList.contains('active')) {
+toggleMenu();
+}
+});
+});
+
+// Закрытие при клике вне меню (по затемненному фону, если он есть)
+// В данном случае меню на весь экран, так что это не обязательно,
+// но полезно, если решишь сделать меню не на весь экран.
+});
+// === ПОЛУЧАЕМ ЭЛЕМЕНТЫ СТРАНИЦЫ ===
+const form = document.getElementById('reviewForm');
+const reviewsList = document.getElementById('reviewsList');
+const submitBtn = document.getElementById('submitBtn');
+const loading = document.getElementById('loading');
+const message = document.getElementById('message');
+
+// === АДРЕС НАШЕГО API (сервера) ===
+const API_URL = 'http://localhost:3000/reviews';
+
+// === ФУНКЦИЯ: ЗАГРУЗИТЬ ВСЕ ОТЗЫВЫ С СЕРВЕРА И ОТОБРАЗИТЬ ИХ ===
+async function loadReviewsFromServer() {
+try {
+// Отправляем GET-запрос к серверу
+const response = await fetch(API_URL);
+
+// Если сервер ответил с ошибкой (например, 500)
+if (!response.ok) {
+throw new Error(`Ошибка: ${response.status}`);
+}
+
+// Получаем массив отзывов в формате JSON
+const reviews = await response.json();
+
+// Отображаем их на странице
+displayReviews(reviews);
+
+} catch (error) {
+// Если сервер недоступен или ответ повреждён
+console.error('❌ Не удалось загрузить отзывы:', error);
+reviewsList.innerHTML = '<p class="error">Не удаётся подключиться к серверу. Запущен ли он?</p>';
+}
+}
+
+// === ФУНКЦИЯ: ОТОБРАЗИТЬ МАССИВ ОТЗЫВОВ НА СТРАНИЦЕ ===
+function displayReviews(reviews) {
+// Очищаем список и добавляем заголовок с количеством
+reviewsList.innerHTML = `<h2>Все отзывы (${reviews.length}):</h2>`;
+
+if (reviews.length === 0) {
+reviewsList.innerHTML += '<p>Отзывов пока нет. Будьте первым!</p>';
+return;
+}
+
+// Генерируем HTML для каждого отзыва
+reviews.forEach(review => {
+const starsHtml = '⭐'.repeat(review.stars); // например, "⭐⭐⭐⭐⭐"
+reviewsList.innerHTML += `
+<div class="review">
+<div class="review-header">
+<span class="review-name">${review.name}</span>
+<span class="review-stars">${starsHtml}</span>
+</div>
+<p class="review-text">${review.text}</p>
+<small style="color: #888;">${review.created_at}</small>
+</div>
+`;
+});
+}
+
+// === ФУНКЦИЯ: ПОКАЗАТЬ ВРЕМЕННОЕ УВЕДОМЛЕНИЕ (ошибка/успех) ===
+function showMessage(text, type) {
+// type: 'success' или 'error'
+message.innerHTML = `<div class="${type}">${text}</div>`;
+// Автоматически скрываем через 5 секунд
+setTimeout(() => {
+message.innerHTML = '';
+}, 5000);
+}
+
+// === ОБРАБОТЧИК ОТПРАВКИ ФОРМЫ ===
+form.addEventListener('submit', async (event) => {
+event.preventDefault(); // предотвращаем перезагрузку страницы
+
+// Получаем значения полей
+const name = document.getElementById('name').value.trim();
+const stars = parseInt(document.getElementById('stars').value);
+const text = document.getElementById('text').value.trim();
+
+// Простая валидация на стороне клиента
+if (!name || !text || isNaN(stars) || stars < 1 || stars > 5) {
+showMessage('Пожалуйста, заполните все поля корректно!', 'error');
+return;
+}
+
+// Блокируем кнопку и показываем индикатор загрузки
+submitBtn.disabled = true;
+loading.style.display = 'block';
+message.innerHTML = '';
+
+try {
+// Отправляем POST-запрос на сервер
+const response = await fetch(API_URL, {
+method: 'POST',
+headers: {
+'Content-Type': 'application/json'
+},
+body: JSON.stringify({ name, stars, text })
+});
+
+const result = await response.json();
+
+if (response.ok && result.success) {
+// Успех! Очищаем форму
+form.reset();
+showMessage('✅ Отзыв успешно добавлен!', 'success');
+// Перезагружаем список отзывов с сервера
+await loadReviewsFromServer();
+} else {
+// Сервер вернул ошибку (например, 400)
+showMessage(result.error || 'Неизвестная ошибка сервера', 'error');
+}
+
+} catch (error) {
+// Ошибка сети (сервер не запущен, нет интернета и т.п.)
+console.error('Ошибка сети:', error);
+showMessage('❌ Не удаётся подключиться к серверу. Проверьте, запущен ли он.', 'error');
+} finally {
+// В любом случае — разблокируем интерфейс
+submitBtn.disabled = false;
+loading.style.display = 'none';
+}
+});
+
+// === ЗАГРУЖАЕМ ОТЗЫВЫ ПРИ ЗАПУСКЕ СТРАНИЦЫ ===
+loadReviewsFromServer();
+
+
+</script>
+</body>
+</html>

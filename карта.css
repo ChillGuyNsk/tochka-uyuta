@@ -1,0 +1,279 @@
+@font-face {
+font-family: 'TT Ttavels';
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Bold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-DemiBold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Regular.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-ExtraBold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Light.ttf');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+.header{
+position: fixed;      /* ← fixed вместо sticky */
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;        /* ← 1000, чтобы точно быть поверх всего */
+padding: 10px 0;      /* или как у вас */
+}
+.scroll-container:-webkit-scrollbar {
+display: none;
+}
+.scroll-container {
+scrollbar-width: none; /* скрываем скроллбар в Firefox */
+-ms-overflow-style: none;  /* Для старого Edge (EdgeHTML) */
+}
+#logo{
+display: block;
+margin-top: -120px;
+margin-left: -100px;
+}
+#withus{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 450px;
+margin-top: -135px;
+display: block;
+}
+#rewies{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 650px;
+margin-top: -38px;
+display: block;
+}
+#menu{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 850px;
+margin-top: -38px;
+display: block;
+}
+#weoncart{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1050px;
+margin-top: -38px;
+display: block;
+}
+.weoncartwithtext{
+margin-top: 25px;
+}
+#work{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1300px;
+margin-top: -38px;
+display: block;
+}
+#telegramm{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1580px;
+margin-top: -38px;
+display: block;
+}
+#fondus{
+font-style: DemiBold;
+font-family: TT Travels;
+}
+#adress{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 50px;
+}
+#adress4{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 50px;
+}
+#adress1{
+font-style: regular;
+font-family: TT Travels;
+display: block;
+margin-top: -250px;
+margin-right: 50px;
+}
+#adress2{
+font-style: regular;
+font-family: TT Travels;
+display: block;
+margin-top: 28px;
+margin-right: 50px;
+}
+#places{
+margin-top: 25768px;
+}
+#button{
+border-radius: 19px;
+width: 372px;
+height: 85px;
+background-color: #D2691E;
+color: white;
+outline: none;
+border: none;
+}
+#textonbutton{
+font-style: Bold;
+font-family: TT Travels;
+}
+#ournumbers{
+font-style: Bold;
+font-family: TT Travels;
+display:block;
+margin-top: -250px;
+margin-left: 50px;
+}
+#number{
+font-style: regular;
+font-family: TT Travels;
+}
+#number1{
+font-style: regular;
+font-family: TT Travels;
+}#number2{
+font-style: regular;
+font-family: TT Travels;
+}#number3{
+font-style: regular;
+font-family: TT Travels;
+}
+.numbers2{
+display: block;
+margin-top: -220px;
+}
+.ournumbers{
+margin-top:588px;
+}
+#yournumbertext{
+font-style: Bold;
+font-family: TT Travels;
+}
+a {
+font-style: regular;
+font-family: TT Travels;
+color: black;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 0;}
+
+.btn__hamb { position: relative; display: block; width: 100%; height: 4px; background: #D2691E; cursor: pointer; }
+.btn__hamb div { width: 100%; height: 100%; }
+.btn__hamb:before, .btn__hamb:after {
+content: ""; width: 100%; height: 100%; position: absolute; left: 0; background: #D2691E; }
+.btn__hamb:before { top: -8px; }
+.btn__hamb:after { top: 8px; }
+
+/* 🔥 МЕНЮ */
+.mobile-menu {
+position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+background: rgba(242, 232, 201, 0.98); /* Твой цвет */
+z-index: 1000;
+
+/* СКРЫТО по умолчанию */
+transform: translateX(-100%);
+transition: transform 0.3s ease;
+
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+gap: 20px; padding: 20px;
+}
+
+.mobile-menu.active {
+transform: translateX(0); /* ✅ ПОЯВЛЯЕТСЯ */
+}
+
+.menu-item {
+display: block; padding: 15px 30px;
+font-size: 20px; font-weight: bold; color: #333;
+text-decoration: none; background: #F2E8C9;
+border-radius: 25px; border: 2px solid #D2691E;
+transition: all 0.3s;
+}
+
+.menu-item:hover {
+background: #D2691E; color: white; transform: scale(1.05);
+}
+
+/* АНИМАЦИЯ БУРГЕРА */
+.hamburger.active .btn__hamb {
+background: transparent;
+}
+.hamburger.active .btn__hamb:before {
+top: 0; transform: rotate(45deg);
+}
+.hamburger.active .btn__hamb:after {
+top: 0; transform: rotate(-45deg);
+}
+.hamburger.active .btn__hamb div {
+opacity: 0;
+}
+@media (max-width: 768px) {
+
+/* КОНТЕНТ */
+#adress { margin-left: 280px !important; text-align: center; }
+#adress1 { margin-top: 20px !important; margin-right: 20px !important; text-align: center; }
+#adress2 { margin-top: 10px !important; margin-right: 20px !important; text-align: center; }
+
+#button {
+width: 90% !important;
+max-width: 350px !important;
+margin: 20px auto !important;
+display: block;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ отодвигаем от хедера */
+.page { padding-top: 200px; }
+
+/* Карта */
+.scroll-container iframe { width: 100% !important; height: 1000px !important; }
+
+#number, #number1, #number2, #number3 {
+text-align: center !important;
+margin: 10px auto !important;
+display: block !important;
+font-size: 32px !important;
+}
+
+.numbers2 {
+margin-top: 20px !important;
+text-align: center;
+}
+
+.ournumbers {
+margin-top: 120px !important;
+text-align: center;
+}
+
+#yournumbertext {
+text-align: center !important;
+}
+
+/* Кнопка номера */
+button#button:nth-of-type(2) {
+width: 90% !important;
+max-width: 350px !important;
+margin: 20px auto !important;
+display: block !important;
+}
+
+}
+#withus, #rewies, #menu, #weoncart, #work, #telegramm{
+display: none;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 1;}
+@media (max-width: 480px) {
+#logo { height: 100px !important; }
+.header { padding: 10px !important; }
+#withus, #rewies, #menu, #weoncart, #work, #telegramm {
+font-size: 14px !important;
+margin-left: 10px !important;
+}
+}

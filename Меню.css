@@ -1,0 +1,697 @@
+@font-face {
+font-family: 'TT Ttavels';
+src: url('C:\Users\user\Desktop\Кофейня ТочкаУюта\TTTravels-Bold.ttf');
+src: url('C:\Users\user\Desktop\Кофейня ТочкаУюта\TTTravels-DemiBold.ttf');
+src: url('C:\Users\user\Desktop\Кофейня ТочкаУюта\TTTravels-Regular.ttf');
+src: url('C:\Users\user\Desktop\Кофейня ТочкаУюта\TTTravels-ExtraBold.ttf');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+
+html, body {
+overflow-x: hidden !important;
+margin: 0;
+padding: 0;
+background-color: #F2E8C9;
+}
+.header{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;
+padding: 10px 0;
+}
+#logo{
+display: block;
+margin-top: -120px;
+margin-left: -100px;
+}
+#withus{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 450px;
+margin-top: -135px;
+display: block;
+}
+#rewies{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 650px;
+margin-top: -38px;
+display: block;
+}
+#menu{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 850px;
+margin-top: -38px;
+display: block;
+}
+#weoncart{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1050px;
+margin-top: -38px;
+display: block;
+}
+#work{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1300px;
+margin-top: -38px;
+display: block;
+}
+#telegramm{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1580px;
+margin-top: -38px;
+display: block;
+}
+#our_coffee{
+font-style: regular;
+font-family: TT Travels;
+}
+/* СБРОС ОСНОВНЫХ ОТСТУПОВ И РАЗМЕРОВ */
+* {
+margin: 0;      /* Убираем отступы у всех элементов */
+padding: 0;     /* Убираем внутренние отступы */
+box-sizing: border-box; /* Размеры включают padding и border */
+}
+
+
+
+/* КОНТЕЙНЕР ДЛЯ ВСЕГО КОНТЕНТА (МАКСИМАЛЬНАЯ ШИРИНА) */
+.container {
+max-width: 1200px; /* Максимальная ширина 1200px */
+margin: 0 auto; /* Центрируем по горизонтали */
+}
+
+/* ГЛАВНЫЙ ЗАГОЛОВОК */
+h1 {
+font-size: 3em; /* Размер шрифта */
+color: #8B4513; /* Коричневый цвет */
+text-align: center; /* По центру */
+margin-bottom: 40px; /* Отступ снизу */
+font-weight: bold; /* Жирный шрифт */
+}
+
+/* СЕТКА МЕНЮ (КАРТОЧКИ БЛЮД) */
+.menu-grid {
+display: grid; /* Используем CSS Grid */
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Автоматически подстраивается под экран */
+gap: 30px; /* Расстояние между карточками */
+margin-bottom: 50px; /* Отступ снизу */
+}
+
+/* ОДНА КАРТОЧКА БЛЮДА */
+.dish-card {
+background: rgba(242, 232, 201, 0.9); /* Полупрозрачный бежевый фон */
+border: 3px solid #D4C4A8; /* Рамка */
+border-radius: 20px; /* Скругленные углы */
+padding: 25px; /* Внутренние отступы */
+position: relative; /* Для позиционирования дочерних элементов */
+transition: all 0.3s ease; /* Плавная анимация при наведении */
+}
+
+.dish-card:hover { /* ЭФФЕКТ ПРИ НАВЕДЕНИИ */
+transform: translateY(-10px); /* Поднимаем карточку вверх */
+box-shadow: 0 20px 40px rgba(139, 69, 19, 0.2); /* Тень */
+border-color: #8B4513; /* Меняем цвет рамки */
+}
+
+/* ИЗОБРАЖЕНИЕ БЛЮДА */
+.dish-image {
+width: 100%; /* На всю ширину карточки */
+height: 220px; /* Фиксированная высота */
+object-fit: cover; /* Обрезаем по форме */
+border-radius: 15px; /* Скругленные углы */
+margin-bottom: 20px; /* Отступ снизу */
+border: 2px solid #F2E8C9; /* Рамка вокруг фото */
+}
+
+/* НАЗВАНИЕ БЛЮДА */
+.dish-name {
+font-size: 1.6em; /* Размер шрифта */
+color: #8B4513; /* Коричневый */
+font-weight: bold; /* Жирный */
+margin-bottom: 12px; /* Отступ снизу */
+text-align: center; /* По центру */
+font-style: regular;
+font-family: TT Travels;
+
+}
+
+/* ОПИСАНИЕ БЛЮДА */
+.dish-desc {
+color: #8B4513;
+font-size: 1.1em;
+line-height: 1.6; /* Межстрочный интервал */
+margin-bottom: 20px;
+text-align: center;
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* ЦЕНА */
+.dish-price {
+font-size: 1.8em; /* Большой шрифт */
+color: #D2691E; /* Темно-оранжевый */
+font-weight: bold;
+text-align: center;
+margin-bottom: 25px;
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* КНОПКА "В КОРЗИНУ" */
+.add-to-cart {
+background: linear-gradient(45deg, #F7931E, #FF6B35); /* Градиент от оранжевого к красному */
+color: white; /* Белый текст */
+border: none; /* Убираем стандартную рамку */
+padding: 15px 30px; /* Внутренние отступы */
+border-radius: 30px; /* Очень скругленные углы */
+font-size: 1.2em;
+cursor: pointer; /* Рука при наведении */
+width: 100%; /* На всю ширину */
+font-weight: bold;
+transition: all 0.3s ease; /* Плавная анимация */
+text-transform: uppercase; /* ЗАГЛАВНЫЕ БУКВЫ */
+}
+
+.add-to-cart:hover { /* ПРИ НАВЕДЕНИИ НА КНОПКУ */
+background: linear-gradient(45deg, #FF6B35, #F7931E); /* Меняем градиент */
+transform: scale(1.05); /* Увеличиваем размер */
+box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4); /* Тень */
+}
+
+/* БЛОК КОРЗИНЫ */
+.cart-section {
+background: rgba(242, 232, 201, 0.95); /* Полупрозрачный фон */
+border: 4px solid #D4C4A8; /* Толстая рамка */
+border-radius: 25px;
+padding: 40px;
+margin-top: 50px;
+backdrop-filter: blur(15px); /* Размытие фона */
+box-shadow: 0 20px 50px rgba(0,0,0,0.15); /* Тень */
+}
+
+/* ШАПКА КОРЗИНЫ */
+.cart-header {
+display: flex; /* Горизонтальное расположение */
+justify-content: space-between; /* По краям */
+align-items: center; /* По центру по вертикали */
+margin-bottom: 30px;
+flex-wrap: wrap; /* На мобилках переносится */
+}
+
+/* НАЗВАНИЕ КОРЗИНЫ */
+.cart-title {
+font-size: 2.2em;
+color: #8B4513;
+font-weight: bold;
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* БЕЙДЖИК С КОЛИЧЕСТВОМ ТОВАРОВ */
+.cart-badge {
+background: #FF6B35; /* Оранжевый кружок */
+color: white;
+border-radius: 20px;
+padding: 8px 15px;
+font-size: 1.1em;
+font-weight: bold;
+margin-left: 15px;
+}
+
+/* ОБЩАЯ СУММА */
+.cart-total {
+font-size: 2.5em;
+color: #D2691E;
+font-weight: bold;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Тень текста */
+font-style: Bold;
+font-family: TT Travels;
+}
+
+/* КОГДА КОРЗИНА ПУСТАЯ */
+.cart-empty {
+text-align: center;
+color: #8B4513;
+font-size: 1.4em;
+padding: 60px 20px;
+font-style: italic; /* Курсив */
+font-style: DemiBold;
+font-family: TT Travels;
+}
+
+/* СПИСОК ТОВАРОВ В КОРЗИНЕ */
+.cart-items {
+max-height: 450px; /* Максимальная высота */
+overflow-y: auto; /* Прокрутка если много товаров */
+margin-bottom: 30px;
+}
+
+/* ОДИН ТОВАР В КОРЗИНЕ */
+.cart-item {
+background: rgba(255,255,255,0.7); /* Белый полупрозрачный фон */
+border: 2px solid #F2E8C9;
+border-radius: 20px;
+padding: 25px;
+margin-bottom: 20px;
+display: flex; /* Горизонтально */
+align-items: center; /* По центру по вертикали */
+transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+border-color: #FF6B35; /* Меняем цвет рамки */
+transform: scale(1.02); /* Немного увеличиваем */
+}
+
+/* ФОТО ТОВАРА В КОРЗИНЕ */
+.cart-item img {
+width: 100px;
+height: 100px;
+object-fit: cover;
+border-radius: 15px;
+margin-right: 25px;
+border: 3px solid #F2E8C9;
+}
+
+/* ИНФОРМАЦИЯ О ТОВАРЕ */
+.cart-item-info {
+flex: 1; /* Занимает всё доступное место */
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* НАЗВАНИЕ ТОВАРА В КОРЗИНЕ */
+.cart-item-name {
+font-size: 1.4em;
+color: #8B4513;
+font-weight: bold;
+margin-bottom: 8px;
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* ЦЕНА ТОВАРА В КОРЗИНЕ */
+.cart-item-price {
+font-size: 1.3em;
+color: #D2691E;
+font-weight: bold;
+margin-bottom: 15px;
+font-style: Bold;
+font-family: TT Travels;
+}
+
+/* КНОПКИ +/- */
+#qty-btn {
+background: #F7931E;
+color: white;
+border: none;
+width: 45px;
+height: 45px;
+border-radius: 50%; /* Круглые кнопки */
+cursor: pointer;
+font-size: 1.4em;
+font-weight: bold;
+transition: all 0.3s ease;
+}
+
+#qty-btn:hover {
+background: #FF6B35;
+transform: scale(1.1); /* Увеличиваем при наведении */
+}
+
+/* ЧИСЛО КОЛИЧЕСТВА */
+.quantity {
+font-size: 1.5em;
+font-weight: bold;
+min-width: 35px;
+text-align: center;
+color: #8B4513;
+}
+
+/* КНОПКА "УДАЛИТЬ" */
+#remove-item {
+background: #e74c3c; /* Красный */
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 25px;
+cursor: pointer;
+font-size: 1em;
+font-weight: bold;
+transition: all 0.3s ease;
+}
+
+#remove-item:hover {
+background: #c0392b; /* Темнее при наведении */
+transform: scale(1.05);
+}
+
+/* КНОПКА "ОФОРМИТЬ ЗАКАЗ" */
+.order-btn {
+width: 100%;
+background: #D2691E;
+color: white;
+border: none;
+padding: 25px;
+border-radius: 30px;
+font-size: 1.6em;
+cursor: pointer;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 1px; /* Расстояние между буквами */
+transition: all 0.3s ease;
+}
+
+.order-btn:hover {
+transform: scale(1.03);
+box-shadow: 0 15px 35px rgba(0,0,0,0);
+}
+
+
+
+/* МОБИЛЬНАЯ АДАПТАЦИЯ */
+@media (max-width: 768px) {
+.menu-grid { grid-template-columns: 1fr; } /* Одна колонка */
+.cart-header {
+flex-direction: column;
+gap: 20px;
+text-align: center;
+}
+.cart-item {
+flex-direction: column;
+text-align: center;
+}
+.cart-item img {
+margin: 0 0 20px 0;
+}
+}
+.tab-btn {
+background: #F2E8C9;
+color: #8B4513;
+border: 2px solid #D4C4A8;
+padding: 15px 25px;
+margin: 0 10px;
+border-radius: 25px;
+cursor: pointer;
+font-size: 1.2em;
+font-weight: bold;
+transition: all 0.3s ease;
+}
+.tab-btn:hover {
+background: #FF6B35;
+color: white;
+transform: scale(1.05);
+}
+.tab-btn.active {
+background: #8B4513;
+color: white;
+border-color: #8B4513;
+}
+.remove-item {
+background: #e74c3c; /* Красный */
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 25px;
+cursor: pointer;
+font-size: 1em;
+font-weight: bold;
+transition: all 0.3s ease;
+}
+
+.remove-item:hover {
+background: #c0392b; /* Темнее при наведении */
+transform: scale(1.05);
+}
+/* Стили для оверлея (подложки) */
+.modal-overlay {
+display: none; /* По умолчанию скрыто */
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный фон */
+z-index: 1000; /* Высокий z-index для отображения над другими элементами */
+justify-content: center;
+align-items: center;
+}
+
+/* Стили для контейнера модального окна */
+.modal-window {
+background-color: #fff;
+border-radius: 8px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+max-width: 500px;
+width: 90%;
+position: relative;
+animation: modalFadeIn 0.3s ease-out;
+}
+
+/* Стили для заголовка модального окна */
+.modal-header {
+padding: 15px 20px;
+border-bottom: 1px solid #eaeaea;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-style: Bold;
+font-family: TT Travels;
+}
+
+.modal-header h3 {
+margin: 0;
+color: #333;
+}
+
+/* Стили для кнопки закрытия */
+.close-btn {
+font-size: 24px;
+font-weight: bold;
+color: #888;
+cursor: pointer;
+transition: color 0.2s;
+}
+
+.close-btn:hover {
+color: #333;
+}
+
+/* Стили для содержимого модального окна */
+.modal-content {
+padding: 20px;
+max-height: 70vh; /* Максимальная высота для скролла */
+overflow-y: auto; /* Добавление скролла при необходимости */
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* Стили для футера модального окна */
+.modal-footer {
+padding: 15px 20px;
+border-top: 1px solid #eaeaea;
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+}
+
+/* Анимация появления модального окна */
+@keyframes modalFadeIn {
+from {
+opacity: 0;
+transform: translateY(-20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Стили для показа модального окна */
+.modal-overlay.active {
+display: flex; /* Меняем на flex для центрирования */
+}
+
+/* Стили для кнопок */
+.btn-primary, .btn-secondary {
+padding: 8px 16px;
+border-radius: 4px;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.btn-primary {
+background-color: #D2691E; color: white;;
+color: white;
+border: none;
+}
+
+.btn-secondary {
+background-color: #f5f5f5;
+color: #333;
+border: 1px solid #ddd;
+}
+
+.btn-primary:hover {
+background-color: #E69138;
+}
+
+.btn-secondary:hover {
+background-color: #e9e9e9;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 0;}
+
+.btn__hamb { position: relative; display: block; width: 100%; height: 4px; background: #D2691E; cursor: pointer; }
+.btn__hamb div { width: 100%; height: 100%; }
+.btn__hamb:before, .btn__hamb:after {
+content: ""; width: 100%; height: 100%; position: absolute; left: 0; background: #D2691E; }
+.btn__hamb:before { top: -8px; }
+.btn__hamb:after { top: 8px; }
+
+/* 🔥 МЕНЮ */
+.mobile-menu {
+position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+background: rgba(242, 232, 201, 0.98); /* Твой цвет */
+z-index: 1000;
+
+/* СКРЫТО по умолчанию */
+transform: translateX(-100%);
+transition: transform 0.3s ease;
+
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+gap: 20px; padding: 20px;
+}
+
+.mobile-menu.active {
+transform: translateX(0); /* ✅ ПОЯВЛЯЕТСЯ */
+}
+
+.menu-item {
+display: block; padding: 15px 30px;
+font-size: 20px; font-weight: bold; color: #333;
+text-decoration: none; background: #F2E8C9;
+border-radius: 25px; border: 2px solid #D2691E;
+transition: all 0.3s;
+}
+
+.menu-item:hover {
+background: #D2691E; color: white; transform: scale(1.05);
+}
+
+/* АНИМАЦИЯ БУРГЕРА */
+.hamburger.active .btn__hamb {
+background: transparent;
+}
+.hamburger.active .btn__hamb:before {
+top: 0; transform: rotate(45deg);
+}
+.hamburger.active .btn__hamb:after {
+top: 0; transform: rotate(-45deg);
+}
+.hamburger.active .btn__hamb div {
+opacity: 0;
+}
+/* Адаптация для планшетов */
+@media (max-width: 768px) {
+.modal-window {
+width: 95%;
+max-width: 600px;
+}
+#withus, #rewies, #menu, #weoncart, #work, #telegramm{
+display: none;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 1;}
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 480px) {
+.modal-window {
+width: 100%;
+border-radius: 0;
+height: 100%;
+max-height: 100vh;
+}
+
+.modal-header {
+padding: 12px 15px;
+}
+
+.modal-content {
+padding: 15px;
+}
+
+.modal-footer {
+padding: 12px 15px;
+flex-direction: column;
+}
+
+.btn-primary, .btn-secondary {
+width: 100%;
+padding: 12px 16px;
+font-size: 16px;
+}
+
+.close-btn {
+font-size: 30px; /* Увеличиваем для удобства тапа */
+}
+}
+
+/* Стили для input, textarea, select */
+input, textarea, select {
+width: 85%; /* Полная ширина */
+padding: 12px;
+border: 2px solid #ddd;
+border-radius: 8px;
+font-size: 16px;
+transition: border-color 0.3s; /* Плавное изменение при фокусе */
+}
+input:focus, textarea:focus, select:focus {
+outline: none;
+border-color: #D2691E; /* рамка при фокусе */
+}
+textarea { resize: vertical; min-height: 100px; } /* Только вертикальное изменение размера */
+
+/* Кнопка отправки */
+button:hover { background: #E69138; } /* При наведении */
+button:disabled { background: #ccc; cursor: not-allowed; } /* Отключенная кнопка */
+.modal-overlay {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-window { background: white; border-radius: 8px; max-width: 500px; width: 90%; }
+.modal-header { padding: 15px 20px; display: flex; justify-content: space-between; }
+.close-btn { font-size: 24px; cursor: pointer; }
+.modal-content { padding: 20px; }
+.modal-footer { padding: 15px 20px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn-primary { background: #D2691E; color: white; padding: 10px 20px; border: none; }
+.work-button{
+width: 20%; padding: 15px;
+background: #D2691E; color: white;
+border: none; border-radius: 8px;
+font-size: 18px; cursor: pointer;
+transition: background 0.3s; /* Плавное изменение цвета */
+}
+a {
+font-style: regular;
+font-family: TT Travels;
+color: black;
+}

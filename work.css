@@ -1,0 +1,416 @@
+@font-face {
+font-family: 'TT Ttavels';
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Bold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-DemiBold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Regular.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-ExtraBold.ttf');
+src: url('C:\Users\user\Desktop\Point_coffee\TTTravels-Light.ttf');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+.header{
+position: fixed;      /* ← fixed вместо sticky */
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;        /* ← 1000, чтобы точно быть поверх всего */
+padding: 10px 0;      /* или как у вас */
+}
+.scroll-container:-webkit-scrollbar {
+display: none;
+}
+.scroll-container {
+scrollbar-width: none; /* скрываем скроллбар в Firefox */
+-ms-overflow-style: none;  /* Для старого Edge (EdgeHTML) */
+}
+#logo{
+display: block;
+margin-top: -120px;
+margin-left: -100px;
+}
+#withus{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 450px;
+margin-top: -135px;
+display: block;
+}
+#rewies{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 650px;
+margin-top: -38px;
+display: block;
+}
+#menu{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 850px;
+margin-top: -38px;
+display: block;
+}
+#weoncart{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1050px;
+margin-top: -38px;
+display: block;
+}
+.weoncartwithtext{
+margin-top: 25px;
+}
+#work{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1300px;
+margin-top: -38px;
+display: block;
+}
+#telegramm{
+font-style: regular;
+font-family: TT Travels;
+margin-left: 1580px;
+margin-top: -38px;
+display: block;
+}
+#interesting{
+font-family: TT Travels;
+font-style: DemiBold;
+}
+#int_yes{
+font-family: TT Travels;
+font-style: Light;
+}
+#we_take_on_work{
+font-family: TT Travels;
+font-style: DemiBold;
+}
+#coffee_man{
+font-family: TT Travels;
+font-style: DemiBold;
+}
+#tasks{
+font-family: TT Travels;
+font-style: Regular;
+}
+.tasks{
+margin-left: 50px;
+}
+#schedule_salary{
+font-family: TT Travels;
+font-style: Regular;
+}
+.time_work{
+display: block;
+margin-top: -250px;
+margin-right: 50px;
+}
+#button{
+border-radius: 19px;
+width: 372px;
+height: 85px;
+background-color: #D2691E;
+color: white;
+outline: none;
+border: none;
+}
+.time_work_cook_man{
+display: block;
+margin-top: -372px;
+margin-right: 50px;
+}
+.time_work_cook_man2{
+display: block;
+margin-top: -345px;
+margin-right: 50px;
+}
+#for_children{
+font-family: TT Travels;
+font-style: Light;
+}
+.time_work_for_children{
+display: block;
+margin-top: -290px;
+margin-right: 50px;
+}
+.time_work_for_children3{
+display: block;
+margin-top: -260px;
+margin-right: 50px;
+}
+/* Стили для оверлея (подложки) */
+.modal-overlay {
+display: none; /* По умолчанию скрыто */
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный фон */
+z-index: 1000; /* Высокий z-index для отображения над другими элементами */
+justify-content: center;
+align-items: center;
+}
+
+/* Стили для контейнера модального окна */
+.modal-window {
+background-color: #fff;
+border-radius: 8px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+max-width: 500px;
+width: 90%;
+position: relative;
+animation: modalFadeIn 0.3s ease-out;
+}
+
+/* Стили для заголовка модального окна */
+.modal-header {
+padding: 15px 20px;
+border-bottom: 1px solid #eaeaea;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-style: Bold;
+font-family: TT Travels;
+}
+
+.modal-header h3 {
+margin: 0;
+color: #333;
+}
+
+/* Стили для кнопки закрытия */
+.close-btn {
+font-size: 24px;
+font-weight: bold;
+color: #888;
+cursor: pointer;
+transition: color 0.2s;
+}
+
+.close-btn:hover {
+color: #333;
+}
+
+/* Стили для содержимого модального окна */
+.modal-content {
+padding: 20px;
+max-height: 70vh; /* Максимальная высота для скролла */
+overflow-y: auto; /* Добавление скролла при необходимости */
+font-style: regular;
+font-family: TT Travels;
+}
+
+/* Стили для футера модального окна */
+.modal-footer {
+padding: 15px 20px;
+border-top: 1px solid #eaeaea;
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+}
+
+/* Анимация появления модального окна */
+@keyframes modalFadeIn {
+from {
+opacity: 0;
+transform: translateY(-20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Стили для показа модального окна */
+.modal-overlay.active {
+display: flex; /* Меняем на flex для центрирования */
+}
+
+/* Стили для кнопок */
+.btn-primary, .btn-secondary {
+padding: 8px 16px;
+border-radius: 4px;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.btn-primary {
+background-color: #D2691E; color: white;;
+color: white;
+border: none;
+}
+
+.btn-secondary {
+background-color: #f5f5f5;
+color: #333;
+border: 1px solid #ddd;
+}
+
+.btn-primary:hover {
+background-color: #E69138;
+}
+
+.btn-secondary:hover {
+background-color: #e9e9e9;
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 768px) {
+.modal-window {
+width: 95%;
+max-width: 600px;
+}
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 480px) {
+.modal-window {
+width: 100%;
+border-radius: 0;
+height: 100%;
+max-height: 100vh;
+}
+
+.modal-header {
+padding: 12px 15px;
+}
+
+.modal-content {
+padding: 15px;
+}
+
+.modal-footer {
+padding: 12px 15px;
+flex-direction: column;
+}
+
+.btn-primary, .btn-secondary {
+width: 100%;
+padding: 12px 16px;
+font-size: 16px;
+}
+
+.close-btn {
+font-size: 30px; /* Увеличиваем для удобства тапа */
+}
+}
+
+/* Стили для input, textarea, select */
+input, textarea, select {
+width: 85%; /* Полная ширина */
+padding: 12px;
+border: 2px solid #ddd;
+border-radius: 8px;
+font-size: 16px;
+transition: border-color 0.3s; /* Плавное изменение при фокусе */
+}
+input:focus, textarea:focus, select:focus {
+outline: none;
+border-color: #D2691E; /* рамка при фокусе */
+}
+textarea { resize: vertical; min-height: 100px; } /* Только вертикальное изменение размера */
+
+/* Кнопка отправки */
+button:hover { background: #E69138; } /* При наведении */
+button:disabled { background: #ccc; cursor: not-allowed; } /* Отключенная кнопка */
+.modal-overlay {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-window { background: white; border-radius: 8px; max-width: 500px; width: 90%; }
+.modal-header { padding: 15px 20px; display: flex; justify-content: space-between; }
+.close-btn { font-size: 24px; cursor: pointer; }
+.modal-content { padding: 20px; }
+.modal-footer { padding: 15px 20px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn-primary { background: #D2691E; color: white; padding: 10px 20px; border: none; }
+.work-button{
+width: 20%; padding: 15px;
+background: #D2691E; color: white;
+border: none; border-radius: 8px;
+font-size: 18px; cursor: pointer;
+transition: background 0.3s; /* Плавное изменение цвета */
+}
+a {
+font-style: regular;
+font-family: TT Travels;
+color: black;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 0;}
+
+.btn__hamb { position: relative; display: block; width: 100%; height: 4px; background: #D2691E; cursor: pointer; }
+.btn__hamb div { width: 100%; height: 100%; }
+.btn__hamb:before, .btn__hamb:after {
+content: ""; width: 100%; height: 100%; position: absolute; left: 0; background: #D2691E; }
+.btn__hamb:before { top: -8px; }
+.btn__hamb:after { top: 8px; }
+
+/* 🔥 МЕНЮ */
+.mobile-menu {
+position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+background: rgba(242, 232, 201, 0.98); /* Твой цвет */
+z-index: 1000;
+
+/* СКРЫТО по умолчанию */
+transform: translateX(-100%);
+transition: transform 0.3s ease;
+
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+gap: 20px; padding: 20px;
+}
+
+.mobile-menu.active {
+transform: translateX(0); /* ✅ ПОЯВЛЯЕТСЯ */
+}
+
+.menu-item {
+display: block; padding: 15px 30px;
+font-size: 20px; font-weight: bold; color: #333;
+text-decoration: none; background: #F2E8C9;
+border-radius: 25px; border: 2px solid #D2691E;
+transition: all 0.3s;
+}
+
+.menu-item:hover {
+background: #D2691E; color: white; transform: scale(1.05);
+}
+
+/* АНИМАЦИЯ БУРГЕРА */
+.hamburger.active .btn__hamb {
+background: transparent;
+}
+.hamburger.active .btn__hamb:before {
+top: 0; transform: rotate(45deg);
+}
+.hamburger.active .btn__hamb:after {
+top: 0; transform: rotate(-45deg);
+}
+.hamburger.active .btn__hamb div {
+opacity: 0;
+}
+@media (max-width: 768px) {
+.tasks, .time_work, .time_work_cook_man, .time_work_cook_man2, .time_work_for_children, .time_work_for_children3 {
+display: flex;
+flex-direction: column;
+margin: 0 auto; /*Центрирует блок по горизонтали. "0" = без отступов сверху/снизу, "auto" = поровну  */
+max-width: 90%;    /*  МАКСИМАЛЬНАЯ ширина блока = 90% от родителя. Блок НЕ растянется шире 90%, даже если места много. Защищает от растяжки на больших экранах */
+align-items: center;   /*  Центрирует ДОЧЕРНИЕ элементы внутри flex-контейнера  по горизонтали (когда flex-direction: column) */
+text-align: center;    /*  Центрирует ТЕКСТ внутри всех дочерних элементов  (p, span, div, font и т.д.) */
+width: 100%;  /*  ПОЛНАЯ ширина родительского контейнера. Блок растягивается на всю доступную ширину */
+}
+#withus, #rewies, #menu, #weoncart, #work, #telegramm{
+display: none;
+}
+.hamburger {
+position: fixed; top: 20px; right: 20px; z-index: 2000;
+display: inline-block; vertical-align: middle; cursor: pointer;
+width: 40px; height: 40px; border: 1px solid #D2691E; background: #fff;
+padding: 5px; border-radius: 8px; opacity: 1;}
+}

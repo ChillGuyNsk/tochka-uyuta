@@ -1,0 +1,113 @@
+<!DOCTYPE HTML>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="карта.css">
+<body style="background-color: #F2E8C9;">
+<title> Мы на карте │ ТочкаУюта</title>
+</head>
+<body>  <br><section class="page"><div class="scroll-container">
+
+<div class="header">
+<img src="logoza.ru (1).png" height=282 id="logo">
+<font id="withus" size="4"> О нас </font> <br>
+<a href="Отзывы.html"> <font id="rewies" size="4"> Отзывы </font></a><br>
+<a href="Меню.html"> <font id="menu" size="4"> Меню </font></a><br>
+<a href="Untitled-1.html"> <font id="weoncart" size="4"> Мы на карте </font></a><br>
+<a href="Work.html"> <font id="work" size="4"> Работа у нас </font></a><br>
+<font id="telegramm" size="4"> Телеграмм</font><br>
+<!-- 🥩 БУРГЕР МЕНЮ -->
+<button class="hamburger" id="mobile-menu-btn">
+<div class="btn__hamb">
+<div></div>
+</div>
+</button>
+
+<!-- 📋 МЕНЮ ЭЛЕМЕНТЫ (скрыто по умолчанию) -->
+<nav class="mobile-menu" id="mobile-menu">
+<a href="Главная.html" class="menu-item">🏠 Главная</a>
+<a href="Отзывы.html" class="menu-item">⭐ Отзывы</a>
+<a href="Меню.html" class="menu-item">☕ Меню</a>
+<a href="Work.html" class="menu-item">💼 Работа</a>
+<a href="Untitled-1.html" class="menu-item">💼 Мы на карте</a>
+<a href="#" class="menu-item">📱 Телеграм</a>
+</nav>
+</div>
+<P ALIGN="CENTER">
+<BR><br><BR><BR><br><BR>
+<script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ae343947098f519d4e9a74e01bf201a944e097fef536703936fe85c1603c5fbfa&amp;width=1080&amp;height=660&amp;lang=ru_RU&amp;scroll=true"></script></section>
+<br><br><br><br><br><br><br><section class="page">  <br><br><br><br><br> <br><br>
+
+<DIV CLASS="weoncartwithtext">
+<p align="center">
+<font id="fondus" size=8> <strong>Ищите нас на: </font></strong>
+</p>
+<br>
+<div class="places">
+<p align="left">
+<FONT ID="adress" SIZE=6> ТЦ Ройялпарк</FONT><br><BR><br><BR>
+</p>
+<br>
+<p align="left">
+<FONT ID="adress" SIZE=6> ТЦ Галерея</FONT><br><BR><br><BR>
+</p>
+<p align="right">
+<FONT ID="adress1" SIZE=6> Улица Дмитрия Шамшурина 1</FONT><br><BR><br><BR>
+</p>
+<p align="right">
+<FONT ID="adress2" SIZE=6> Станции метро имени Площади Ленина</FONT><br><BR><br><BR><br><BR>
+</p>
+<br><br>
+<p align="center">
+<font id="adress4" size=8><strong>Или мы вас найдем на:</font></strong> <br><BR><br><BR>
+<button type="button" id="button" onclick="showMessage()"><font id="textonbutton" size="4">Оставить адрес</font></button></section>
+</DIV> </div>
+<section class="page">
+<div class="ournumbers">
+<p align="center">
+<font id="ournumbers" size="8"><strong> Наши номера телефонов:</font></strong> <br></p><br><BR><BR>
+<p align="left">
+<font id="number" size=6> +7 (913) 456-78-90 — Основной для гостей </font> <br><br><br><BR><br><br>
+<font id="number1"size=6>+7 (495) 123-45-67 — Доставка</font></p><br>
+<div class="numbers2">
+<p align="right">
+<font id="number2"size=6>+7 (812) 765-43-21 — Сотрудничество</font><br><br><br><BR><br><br>
+<font id="number3"size=6>+7 (343) 987-65-43 — Администратор</font><br><BR><br><BR><BR>
+</div></div>
+<p align="center">
+<font id="yournumbertext" size=8><strong>Ваш номер телефона?)</font></strong> <br><BR><br><BR>
+<button type="button" id="button" onclick="showMessage()"><font id="textonbutton" size="4">Оставить номер</font></button></section>
+</div>
+<script>
+function showMessage() {
+window.alert("Да не, нам не надо)");
+}
+document.addEventListener('DOMContentLoaded', () => {
+const burger = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+const body = document.body;
+
+// Функция переключения меню
+function toggleMenu() {
+burger.classList.toggle('active'); // Превращает бургер в крестик
+menu.classList.toggle('active');   // Выезжает меню
+body.classList.toggle('no-scroll'); // Блокирует скролл фона
+}
+
+// Клик по бургеру
+burger.addEventListener('click', toggleMenu);
+
+// Закрытие при клике на ссылку меню
+document.querySelectorAll('.menu-item').forEach(link => {
+link.addEventListener('click', () => {
+if (menu.classList.contains('active')) {
+toggleMenu();
+}
+});
+});
+
+// Закрытие при клике вне меню (по затемненному фону, если он есть)
+// В данном случае меню на весь экран, так что это не обязательно,
+// но полезно, если решишь сделать меню не на весь экран.
+});
+</script>
